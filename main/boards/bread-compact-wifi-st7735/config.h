@@ -1,0 +1,67 @@
+#ifndef _BOARD_CONFIG_H_
+#define _BOARD_CONFIG_H_
+
+#include <driver/gpio.h>
+
+#define AUDIO_INPUT_SAMPLE_RATE  16000
+#define AUDIO_OUTPUT_SAMPLE_RATE 24000
+
+// Simplex I2S 模式 — 输入输出分开
+#define AUDIO_I2S_METHOD_SIMPLEX
+
+#ifdef AUDIO_I2S_METHOD_SIMPLEX
+#define AUDIO_I2S_MIC_GPIO_WS   GPIO_NUM_4
+#define AUDIO_I2S_MIC_GPIO_SCK  GPIO_NUM_5
+#define AUDIO_I2S_MIC_GPIO_DIN  GPIO_NUM_6
+#define AUDIO_I2S_SPK_GPIO_DOUT GPIO_NUM_7
+#define AUDIO_I2S_SPK_GPIO_BCLK GPIO_NUM_15
+#define AUDIO_I2S_SPK_GPIO_LRCK GPIO_NUM_16
+#else
+#define AUDIO_I2S_GPIO_WS   GPIO_NUM_4
+#define AUDIO_I2S_GPIO_BCLK GPIO_NUM_5
+#define AUDIO_I2S_GPIO_DIN  GPIO_NUM_6
+#define AUDIO_I2S_GPIO_DOUT GPIO_NUM_7
+#endif
+
+// 按键定义
+#define BUILTIN_LED_GPIO        GPIO_NUM_48
+#define BOOT_BUTTON_GPIO        GPIO_NUM_0
+#define TOUCH_BUTTON_GPIO       GPIO_NUM_47    // 拍照按键
+#define VOLUME_UP_BUTTON_GPIO   GPIO_NUM_40
+#define VOLUME_DOWN_BUTTON_GPIO GPIO_NUM_39
+
+// ==================== OLED 显示屏 (I2C, 保持原功能) ====================
+#define DISPLAY_SDA_PIN GPIO_NUM_41
+#define DISPLAY_SCL_PIN GPIO_NUM_42
+#define DISPLAY_WIDTH   128
+#if CONFIG_OLED_SSD1306_128X32
+#define DISPLAY_HEIGHT  32
+#elif CONFIG_OLED_SSD1306_128X64
+#define DISPLAY_HEIGHT  64
+#else
+#define DISPLAY_HEIGHT  64
+#endif
+#define DISPLAY_MIRROR_X true
+#define DISPLAY_MIRROR_Y true
+
+// ==================== ST7735 SPI LCD (128x160, 仅摄像头预览) ====================
+// 仅4个空闲引脚可用: GPIO 19,20,45,46 → MOSI/CLK/DC/CS
+// RST 不接（软件复位）, BL 接3.3V（常亮）
+#define CAMERA_LCD_MOSI_PIN      GPIO_NUM_45
+#define CAMERA_LCD_CLK_PIN       GPIO_NUM_20
+#define CAMERA_LCD_DC_PIN        GPIO_NUM_46
+#define CAMERA_LCD_CS_PIN        GPIO_NUM_19
+#define CAMERA_LCD_RST_PIN       GPIO_NUM_NC   // 不接，使用软件复位
+#define CAMERA_LCD_BACKLIGHT_PIN GPIO_NUM_NC   // 接3.3V常亮
+
+#define CAMERA_LCD_WIDTH   128
+#define CAMERA_LCD_HEIGHT  160
+#define CAMERA_LCD_MIRROR_X true
+#define CAMERA_LCD_MIRROR_Y true
+#define CAMERA_LCD_SWAP_XY false
+#define CAMERA_LCD_INVERT_COLOR    false
+#define CAMERA_LCD_RGB_ORDER       LCD_RGB_ELEMENT_ORDER_RGB
+#define CAMERA_LCD_OFFSET_X  0
+#define CAMERA_LCD_OFFSET_Y  0
+
+#endif // _BOARD_CONFIG_H_
